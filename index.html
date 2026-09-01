@@ -95,6 +95,17 @@
     const submitBtn = document.getElementById('submitBtn');
     let isSetupMode = false;
 
+    // 문자로 보내는 안내 링크(https://my.netax.kr/?report_id=XXXX)를 누르고 들어오면 열람번호를
+    // 직접 입력하지 않아도 되게 자동으로 채워준다.
+    (function prefillReportId(){
+      const params = new URLSearchParams(location.search);
+      const fromUrl = (params.get('report_id') || '').trim().toUpperCase();
+      if (fromUrl) {
+        document.getElementById('reportId').value = fromUrl;
+        document.getElementById('password').focus();
+      }
+    })();
+
     function showMsg(text, type) {
       msgEl.textContent = text || '';
       msgEl.className = 'msg' + (type ? ' ' + type : '');
